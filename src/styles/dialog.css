@@ -1,0 +1,405 @@
+/* --------------------------------------------------------------------------
+   Case study dialog
+   -------------------------------------------------------------------------- */
+.case-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(1080px, calc(100vw - 36px));
+  max-width: none;
+  height: min(93dvh, 1020px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 50px 90px -30px rgba(8, 10, 16, 0.7);
+  overflow: hidden;
+}
+.case-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in 0.3s var(--ease) both;
+}
+.case-dialog::backdrop {
+  background: rgba(9, 11, 16, 0.64);
+  animation: backdrop-in 0.25s ease both;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.case-shell {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.case-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+  padding: 8px clamp(16px, 3vw, 34px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.case-bar-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+  font: 500 11px/1.4 var(--font-mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.case-bar-title {
+  color: var(--ink);
+}
+.case-bar-sep {
+  opacity: 0.45;
+}
+.case-bar-label .status {
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.case-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    transform 0.25s var(--ease);
+}
+.case-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotate(90deg);
+}
+
+.case-cover {
+  position: relative;
+  margin: clamp(14px, 2vw, 24px) clamp(14px, 3vw, 34px) 0;
+  aspect-ratio: 16 / 7.4;
+  max-height: 430px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.case-cover picture,
+.case-cover img {
+  width: 100%;
+  height: 100%;
+}
+.case-cover img {
+  object-fit: cover;
+  object-position: top center;
+}
+.case-cover .product-cover {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.case-body {
+  padding: clamp(20px, 2.8vw, 34px) clamp(16px, 3.4vw, 40px) clamp(26px, 3.2vw, 42px);
+}
+.case-kicker {
+  margin-bottom: 12px;
+  font: 500 11px/1.6 var(--font-mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.case-kicker span {
+  padding-inline: 3px;
+  color: var(--blue);
+}
+.case-body h2 {
+  margin-bottom: 14px;
+  font: 500 clamp(34px, 4.2vw, 58px) / 0.98 var(--font-sans);
+  letter-spacing: -0.048em;
+  outline: none;
+}
+.case-lead {
+  max-width: 64ch;
+  margin-bottom: clamp(22px, 2.6vw, 32px);
+  padding-bottom: clamp(20px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.58;
+  letter-spacing: -0.008em;
+  color: var(--ink-soft);
+}
+
+.case-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(232px, 0.75fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.case-main section + section {
+  margin-top: 26px;
+}
+.case-label {
+  margin-bottom: 10px;
+  font: 500 10.5px/1.4 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.case-label::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: var(--blue);
+}
+.case-main section > p {
+  max-width: 66ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.case-list {
+  display: grid;
+  gap: 10px;
+  max-width: 66ch;
+}
+.case-list li {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.case-note {
+  margin-top: 26px;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--blue);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--white);
+  font-size: 14px;
+  line-height: 1.64;
+  color: var(--muted);
+}
+.case-note-label {
+  display: block;
+  margin-bottom: 5px;
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.case-side {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.case-side .case-label {
+  margin-bottom: 11px;
+}
+.case-side .tag-list {
+  gap: 5px;
+}
+.case-side .tag {
+  background: var(--paper);
+  font-size: 10.5px;
+  padding: 5px 8px;
+}
+.case-facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.case-facts > div {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+.case-facts dt {
+  font: 500 10px/1.5 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.case-facts dd {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.case-links {
+  display: grid;
+  gap: 13px;
+  justify-items: start;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.case-links .btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  white-space: normal;
+}
+.case-links .text-link {
+  font-size: 12.5px;
+  white-space: normal;
+  text-align: left;
+  gap: 7px;
+}
+
+.case-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+.pager-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  padding: 16px clamp(16px, 3vw, 34px);
+  color: var(--ink);
+  text-align: left;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.pager-link:hover {
+  background: var(--paper-2);
+  color: var(--blue);
+}
+.pager-link:focus-visible {
+  outline-offset: -4px;
+}
+.pager-next {
+  justify-content: flex-end;
+  text-align: right;
+  border-left: 1px solid var(--line);
+}
+.pager-link > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.pager-link small {
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pager-link strong {
+  font: 500 15.5px/1.25 var(--font-sans);
+  letter-spacing: -0.018em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pager-link svg {
+  flex: none;
+}
+
+@media (max-width: 820px) {
+  .case-columns {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .case-side {
+    grid-template-columns: 1fr;
+  }
+  .case-cover {
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (max-width: 640px) {
+  .case-dialog {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .case-bar {
+    min-height: 58px;
+    padding: 8px 16px;
+  }
+  .case-cover {
+    margin: 12px 16px 0;
+    aspect-ratio: 4 / 3;
+    max-height: 300px;
+  }
+  .case-bar-title,
+  .case-bar-sep {
+    display: none;
+  }
+  .case-bar-label .status {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .pager-link {
+    min-height: 72px;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .pager-link strong {
+    font-size: 14px;
+  }
+  .case-body {
+    padding: 20px 16px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-dialog[open],
+  .case-dialog::backdrop {
+    animation: none;
+  }
+  .case-close,
+  .case-close:hover {
+    transform: none;
+    transition: background-color 0.01ms, color 0.01ms;
+  }
+}
